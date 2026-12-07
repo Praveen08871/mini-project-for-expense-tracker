@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaithiram - Local Skills</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE -->
+    <section id="loginPage" class="page">
+        <div class="login-box">
+            <h1>Kaithiram</h1>
+            <p>Discover & Connect Local Skills</p>
+
+            <input type="email" id="loginEmail" placeholder="Email">
+            <input type="password" id="loginPassword" placeholder="Password">
+
+            <button onclick="login()">Login</button>
+
+            <p>
+                Don't have an account?
+                <span onclick="showRegister()">Register</span>
+            </p>
+
+            <p id="loginMessage"></p>
+        </div>
+    </section>
+
+
+    <!-- REGISTER PAGE -->
+    <section id="registerPage" class="page hidden">
+        <div class="login-box">
+
+            <h1>Create Account</h1>
+
+            <input type="text" id="regName" placeholder="Full Name">
+            <input type="email" id="regEmail" placeholder="Email">
+            <input type="password" id="regPassword" placeholder="Password">
+
+            <button onclick="register()">Register</button>
+
+            <p>
+                Already have an account?
+                <span onclick="showLogin()">Login</span>
+            </p>
+
+            <p id="registerMessage"></p>
+        </div>
+    </section>
+
+
+    <!-- DASHBOARD -->
+    <section id="dashboardPage" class="hidden">
+
+        <header>
+            <div>
+                <h1>Kaithiram</h1>
+                <p>Local Skills • Real People • Stronger Communities</p>
+            </div>
+
+            <button class="logout" onclick="logout()">Logout</button>
+        </header>
+
+
+        <nav>
+            <button onclick="showSection('dashboard')">Dashboard</button>
+            <button onclick="showSection('addSkill')">Add Skill</button>
+            <button onclick="showSection('searchSkill')">Search Skills</button>
+            <button onclick="showSection('profile')">My Profile</button>
+        </nav>
+
+
+        <!-- DASHBOARD SECTION -->
+        <div id="dashboard" class="content">
+
+            <h2>Dashboard</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Total Users</h3>
+                    <h2 id="totalUsers">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Total Skills</h3>
+                    <h2 id="totalSkills">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>My Skills</h3>
+                    <h2 id="mySkills">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="chart-box">
+
+                <h2>Skill Category Distribution</h2>
+
+                <div class="bar">
+                    <span>Tailoring</span>
+                    <div>
+                        <i id="tailoringBar"></i>
+                    </div>
+                </div>
+
+                <div class="bar">
+                    <span>Electrical</span>
+                    <div>
+                        <i id="electricalBar"></i>
+                    </div>
+                </div>
+
+                <div class="bar">
+                    <span>Cooking</span>
+                    <div>
+                        <i id="cookingBar"></i>
+                    </div>
+                </div>
+
+                <div class="bar">
+                    <span>Carpentry</span>
+                    <div>
+                        <i id="carpentryBar"></i>
+                    </div>
+                </div>
+
+                <div class="bar">
+                    <span>Other</span>
+                    <div>
+                        <i id="otherBar"></i>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADD SKILL -->
+        <div id="addSkill" class="content hidden">
+
+            <h2>Add Your Skill</h2>
+
+            <div class="form-box">
+
+                <input type="text" id="skillName" placeholder="Skill Name">
+
+                <select id="skillCategory">
+                    <option value="">Select Category</option>
+                    <option value="Tailoring">Tailoring</option>
+                    <option value="Electrical">Electrical</option>
+                    <option value="Cooking">Cooking</option>
+                    <option value="Carpentry">Carpentry</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <input type="text" id="experience" placeholder="Experience (Example: 3 years)">
+
+                <input type="text" id="location" placeholder="Location">
+
+                <input type="text" id="phone" placeholder="Contact Number">
+
+                <textarea id="description"
+                    placeholder="Short description about your skill"></textarea>
+
+                <button onclick="addSkill()">Save Skill</button>
+
+                <p id="skillMessage"></p>
+
+            </div>
+
+        </div>
+
+
+        <!-- SEARCH -->
+        <div id="searchSkill" class="content hidden">
+
+            <h2>Search Skills</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search skill..."
+                onkeyup="searchSkills()"
+            >
+
+            <div id="skillResults"></div>
+
+        </div>
+
+
+        <!-- PROFILE -->
+        <div id="profile" class="content hidden">
+
+            <h2>My Profile</h2>
+
+            <div class="profile-box">
+
+                <h3 id="profileName"></h3>
+                <p id="profileEmail"></p>
+
+                <h3>My Skills</h3>
+
+                <div id="mySkillList"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
